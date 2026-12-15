@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ohmission.in | Human · Animal · Environment</title>
+<meta name="description" content="ohmission.in brings together people working in human health, animal health and the environment, because the health of one depends on the health of all.">
+
+<!-- Security: no scripts are used on this page, so all scripts are blocked. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self' https://docs.google.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ========== COLORS ========== */
+:root{
+  --ink:#12372a; --ink-2:#2d5544; --muted:#5b6f66;
+  --bg:#f8fafc; --card:#ffffff; --line:#e2e8f0;
+  --human:#c0563a; --human-bg:#fbeee9;
+  --animal:#b7860b; --animal-bg:#fbf4e2;
+  --env:#2f7d4f;   --env-bg:#e8f4ec;
+  --link:#1f6f8b;
+  --yellow:#f59e0b; --yellow-dark:#d97706;
+}
+
+/* ========== BASE ========== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.2;margin:0 0 .5em}
+h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:80px 0;scroll-margin-top:64px}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:.6em}
+.lead{font-size:1.1rem;color:var(--ink-2);max-width:720px}
+.muted{color:var(--muted)}
+
+/* ========== BUTTONS & TAGS ========== */
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;border:2px solid var(--ink);color:var(--ink)}
+.btn:hover{text-decoration:none}
+.btn-solid{background:var(--yellow)}
+.btn-solid:hover{background:var(--yellow-dark)}
+.btn-ghost:hover{background:#fff}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.t-human{color:var(--human);background:var(--human-bg)}
+.t-animal{color:var(--animal);background:var(--animal-bg)}
+.t-env{color:var(--env);background:var(--env-bg)}
+
+/* ========== LAYOUT ========== */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+
+/* ========== HEADER / NAV (menu works without JavaScript) ========== */
+header{position:sticky;top:0;z-index:10;background:rgba(248,250,252,.95);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px;position:relative}
+.logo{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:1.25rem;color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo:hover{text-decoration:none}
+.links{display:flex;gap:22px;align-items:center}
+.links a{color:var(--ink);font-weight:500;font-size:.95rem}
+.links .btn{padding:8px 16px}
+#menu-toggle{display:none}
+.menu-btn{display:none;font-size:1.6rem;color:var(--ink);cursor:pointer;user-select:none}
+
+/* ========== HERO ========== */
+.hero{padding:96px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4rem)}
+.hero h1 span{color:var(--env)}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.venn{width:100%;max-width:420px;margin:0 auto;display:block}
+
+/* ========== PILLARS ========== */
+.pillar{border-top:5px solid}
+.pillar.h{border-top-color:var(--human)}
+.pillar.a{border-top-color:var(--animal)}
+.pillar.e{border-top-color:var(--env)}
+.pillar ul{padding-left:18px;margin:0 0 1.2em;color:var(--ink-2)}
+.pillar li{margin-bottom:4px}
+
+/* ========== DARK SECTION ========== */
+.dark{background:var(--ink);color:#e9f0ea}
+.dark h2,.dark h3{color:#fff}
+.dark .eyebrow{color:#9fbfae}
+.dark .lead{color:#cfe0d5}
+.ex{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:26px}
+.ex .chain{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.ex .chain span{font-size:.78rem;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;border-top:1px solid rgba(255,255,255,.15);padding-top:36px}
+.stat b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:2.4rem;color:#fff}
+.stat small{color:#9fbfae;font-size:.75rem}
+
+/* ========== ABOUT ========== */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.values{display:grid;gap:14px}
+.values div{padding:16px 18px;border-left:3px solid var(--env);background:var(--card);border-radius:0 12px 12px 0}
+.values b{display:block}
+.founder ul{padding-left:18px;margin:0;color:var(--ink-2)}
+
+/* ========== TEAM ========== */
+.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:14px}
+.av-h{background:var(--human-bg);color:var(--human)}
+.av-a{background:var(--animal-bg);color:var(--animal)}
+.av-e{background:var(--env-bg);color:var(--env)}
+
+/* ========== LISTS (resources / reading) ========== */
+.list a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.list a:hover{text-decoration:none;color:var(--link)}
+.list a:last-child{border-bottom:0}
+.list small{color:var(--muted);display:block}
+
+/* ========== COMMUNITY ========== */
+.community{background:var(--env-bg)}
+.cta{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.steps{margin:0;padding-left:20px;color:var(--ink-2)}
+.steps li{margin-bottom:8px}
+
+/* ========== FOOTER ========== */
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* ========== MOBILE ========== */
+@media (max-width:860px){
+  section{padding:56px 0}
+  .grid3,.grid2,.hero-grid,.about-grid,.stats,.cta{grid-template-columns:1fr}
+  .hero{padding:56px 0 40px}
+  .menu-btn{display:block}
+  .links{display:none;position:absolute;top:64px;left:-20px;right:-20px;flex-direction:column;align-items:flex-start;background:var(--bg);padding:20px;border-bottom:1px solid var(--line)}
+  #menu-toggle:checked ~ .links{display:flex}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="15" cy="15" r="10" fill="#c0563a" opacity=".8"/>
+        <circle cx="25" cy="15" r="10" fill="#b7860b" opacity=".8"/>
+        <circle cx="20" cy="24" r="10" fill="#2f7d4f" opacity=".8"/>
+      </svg>
+      ohmission.in
+    </a>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-btn" aria-label="Open menu">☰</label>
+    <div class="links">
+      <a href="#pillars">Our Work</a>
+      <a href="#why">Why One Health</a>
+      <a href="#about">About</a>
+      <a href="#team">Team</a>
+      <a href="#resources">Resources</a>
+      <a href="#community" class="btn btn-solid">Join the community</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Human · Animal · Environment</div>
+      <h1>One planet.<br>One health. <span>One India.</span></h1>
+      <p class="lead">ohmission.in connects doctors, veterinarians, environmental scientists, students and communities, because the health of people, animals and our environment is one shared system. We cannot protect one without protecting all three.</p>
+      <div class="btns">
+        <a class="btn btn-solid" href="#community">Join the community</a>
+        <a class="btn btn-ghost" href="#why">Why it matters</a>
+      </div>
+    </div>
+    <svg class="venn" viewBox="0 0 400 380" role="img" aria-label="Three overlapping circles: Human, Animal and Environment, meeting at One Health">
+      <circle cx="140" cy="140" r="110" fill="#c0563a" fill-opacity=".18" stroke="#c0563a" stroke-width="2"/>
+      <circle cx="260" cy="140" r="110" fill="#b7860b" fill-opacity=".18" stroke="#b7860b" stroke-width="2"/>
+      <circle cx="200" cy="240" r="110" fill="#2f7d4f" fill-opacity=".18" stroke="#2f7d4f" stroke-width="2"/>
+      <g font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="20" text-anchor="middle">
+        <text x="105" y="110" fill="#c0563a">Human</text>
+        <text x="295" y="110" fill="#8a6508">Animal</text>
+        <text x="200" y="320" fill="#2f7d4f">Environment</text>
+        <text x="200" y="182" fill="#12372a" font-size="17">One</text>
+        <text x="200" y="202" fill="#12372a" font-size="17">Health</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ========== OUR WORK ========== -->
+<section id="pillars" style="padding-top:24px">
+  <div class="wrap">
+    <div class="eyebrow">Our work</div>
+    <h2>Three areas, one mission</h2>
+    <p class="lead">We work across three communities in parallel, and build the bridges between them.</p>
+    <div class="grid3" style="margin-top:36px">
+      <article class="card pillar h" id="human">
+        <span class="tag t-human">Human</span>
+        <h3 style="margin-top:12px">Human health</h3>
+        <p>Public health awareness, disease surveillance and prevention, with a focus on infections that move between animals and people.</p>
+        <ul>
+          <li>Awareness on rabies, zoonoses and safe food</li>
+          <li>Rational antibiotic use and AMR awareness</li>
+          <li>Community health camps and education</li>
+        </ul>
+        <a href="#reading">Read human health articles →</a>
+      </article>
+      <article class="card pillar a" id="animal">
+        <span class="tag t-animal">Animal</span>
+        <h3 style="margin-top:12px">Animal health</h3>
+        <p>Healthy livestock, pets, street animals and wildlife are the first line of defence against diseases that reach humans.</p>
+        <ul>
+          <li>Dog vaccination and humane population care</li>
+          <li>Livestock health and responsible antibiotic use</li>
+          <li>Wildlife conservation and coexistence</li>
+        </ul>
+        <a href="#reading">Read animal articles →</a>
+      </article>
+      <article class="card pillar e" id="environment">
+        <span class="tag t-env">Environment</span>
+        <h3 style="margin-top:12px">Environmental health</h3>
+        <p>Clean water, air and land and balanced ecosystems keep both people and animals healthy, and keep new diseases from emerging.</p>
+        <ul>
+          <li>Water, sanitation and waste management</li>
+          <li>Climate change and vector-borne diseases</li>
+          <li>Habitat protection and biodiversity</li>
+        </ul>
+        <a href="#reading">Read environment articles →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY ONE HEALTH ========== -->
+<section id="why" class="dark">
+  <div class="wrap">
+    <div class="eyebrow">Why One Health</div>
+    <h2>Diseases don't stay in one box</h2>
+    <p class="lead">Most new infectious diseases start in animals, and many spread through soil, water and air. Treating only people is like mopping the floor while the tap is still running. Here is how the three areas connect in practice.</p>
+    <div class="grid3" style="margin-top:36px">
+      <div class="ex">
+        <h3>Rabies</h3>
+        <div class="chain"><span>Dog</span><span>→ Bite</span><span>→ Human</span></div>
+        <p>Almost all human rabies cases come from dog bites. To end human deaths, we must vaccinate and screen dogs, not only treat bitten people. Rabies is preventable, yet still kills thousands in India every year.</p>
+      </div>
+      <div class="ex">
+        <h3>Antimicrobial resistance</h3>
+        <div class="chain"><span>Farm antibiotics</span><span>→ Soil &amp; water</span><span>→ Human</span></div>
+        <p>Antibiotics overused in people and livestock leak into rivers and soil, where resistant bacteria grow and spread. AMR can only be slowed if hospitals, farms and the environment act together.</p>
+      </div>
+      <div class="ex">
+        <h3>Vector-borne diseases</h3>
+        <div class="chain"><span>Climate &amp; water</span><span>→ Mosquito</span><span>→ Human</span></div>
+        <p>Stagnant water, heat and changing rainfall help mosquitoes and ticks spread dengue, malaria and Kyasanur Forest Disease. Environmental action is disease prevention.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>~60%</b>of known human infectious diseases can spread from animals<br><small>Source: WOAH / WHO</small></div>
+      <div class="stat"><b>~75%</b>of new and emerging infectious diseases start in animals<br><small>Source: WOAH / WHO</small></div>
+      <div class="stat"><b>~99%</b>of human rabies cases are caused by dog bites<br><small>Source: WHO rabies fact sheet</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">About us</div>
+      <h2>Bringing three communities to one table</h2>
+      <p class="lead">Doctors, veterinarians and environmental experts often work in separate worlds, with separate departments, conferences and data. ohmission.in exists to bring them together.</p>
+      <p>We are a growing network aligned with the One Health approach promoted by WHO, FAO, UNEP and WOAH, and with India's own One Health efforts. Our goal is simple: when a disease threat appears, the people who see it in a hospital, on a farm, or in a forest should already know each other and be ready to act together.</p>
+      <p>We share knowledge, run awareness programmes, connect students and professionals across disciplines, and support practical action, from dog vaccination drives to clean-water campaigns, so that people, animals and the environment stay safe and healthy for the long term.</p>
+    </div>
+    <div class="values">
+      <div><b>Mission</b>Unite human, animal and environmental health communities across India for a safer, sustainable future.</div>
+      <div><b>Collaborate</b>Break silos between medicine, veterinary science and environmental science.</div>
+      <div><b>Educate</b>Make One Health simple and practical for students, professionals and the public.</div>
+      <div><b>Act</b>Turn shared knowledge into community action on the ground.</div>
+    </div>
+  </div>
+
+  <!-- Founder -->
+  <div class="wrap" id="founder" style="margin-top:64px">
+    <div class="card founder" style="padding:36px">
+      <div class="eyebrow">Founder</div>
+      <h2 style="margin-bottom:.2em">Dr Samidha Kushwaha</h2>
+      <p class="muted">MD Community Medicine · MBBS · <a href="https://orcid.org/0009-0004-3273-0945" target="_blank" rel="noopener">ORCID 0009-0004-3273-0945</a></p>
+      <p class="lead">A medical professional trained in Community Medicine and Public Health, committed to evidence-based practice, research and health system strengthening, with a focus on preventive healthcare, epidemiology, and One Health and environmental health advocacy.</p>
+      <div class="grid2" style="margin-top:28px">
+        <div>
+          <h3>Education</h3>
+          <p><b>MD Community Medicine</b><br><small class="muted">University College of Medical Sciences, New Delhi</small></p>
+          <p><b>MBBS</b><br><small class="muted">Chirayu Medical College, Bhopal · Distinction in Anatomy</small></p>
+        </div>
+        <div>
+          <h3>Research</h3>
+          <ul>
+            <li><b>PG thesis:</b> One Health and its Understanding among College Students: A Mixed-Method Study</li>
+            <!-- Add more research items here -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact (under About) -->
+  <div class="wrap" id="contact" style="margin-top:32px">
+    <div class="card">
+      <div class="eyebrow">Contact</div>
+      <p style="margin:0">Write to us at <a href="mailto:contact@ohmission.in">contact@ohmission.in</a> <!-- TODO: change to your real email --></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ORGANISING TEAM ========== -->
+<!-- TODO: replace names, initials and roles with real team members -->
+<section id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Organising team</div>
+    <h2>The people behind ohmission.in</h2>
+    <div class="grid3" style="margin-top:36px">
+      <div class="card">
+        <div class="avatar av-h">AB</div>
+        <h3>Member Name</h3>
+        <p class="muted" style="margin:0">Role · Human health</p>
+      </div>
+      <div class="card">
+        <div class="avatar av-a">CD</div>
+        <h3>Member Name</h3>
+        <p class="muted" style="margin:0">Role · Animal health</p>
+      </div>
+      <div class="card">
+        <div class="avatar av-e">EF</div>
+        <h3>Member Name</h3>
+        <p class="muted" style="margin:0">Role · Environment</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RESOURCES & READING ========== -->
+<section id="resources" style="padding-top:0">
+  <div class="wrap grid2">
+    <div class="card">
+      <div class="eyebrow">Resources</div>
+      <h3>Trusted One Health sources</h3>
+      <div class="list">
+        <a href="https://www.who.int/health-topics/one-health" target="_blank" rel="noopener"><span>One Health<small>World Health Organization</small></span>→</a>
+        <a href="https://www.woah.org/en/what-we-do/global-initiatives/one-health/" target="_blank" rel="noopener"><span>One Health<small>World Organisation for Animal Health</small></span>→</a>
+        <a href="https://www.fao.org/one-health/en" target="_blank" rel="noopener"><span>One Health<small>Food and Agriculture Organization</small></span>→</a>
+        <a href="https://www.who.int/news-room/fact-sheets/detail/rabies" target="_blank" rel="noopener"><span>Rabies fact sheet<small>World Health Organization</small></span>→</a>
+      </div>
+    </div>
+    <!-- TODO: replace "#" with real article links -->
+    <div class="card" id="reading">
+      <div class="eyebrow">Reading material</div>
+      <h3>Articles from our community</h3>
+      <div class="list">
+        <a href="#"><span><span class="tag t-human">Human</span> Article title<small>Coming soon</small></span>→</a>
+        <a href="#"><span><span class="tag t-animal">Animal</span> Article title<small>Coming soon</small></span>→</a>
+        <a href="#"><span><span class="tag t-env">Environment</span> Article title<small>Coming soon</small></span>→</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COMMUNITY ========== -->
+<section id="community" class="community">
+  <div class="wrap cta">
+    <div>
+      <div class="eyebrow">Join the community</div>
+      <h2>Be part of One Health in India</h2>
+      <p class="lead">Doctors, vets, environmental scientists, students and anyone who cares about healthy people, animals and nature are welcome.</p>
+      <ol class="steps">
+        <li>Fill in the short joining form</li>
+        <li>We review it and add you to the member network</li>
+        <li>Get updates on events, drives and new articles</li>
+      </ol>
+    </div>
+    <div style="text-align:center">
+      <a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLSdyNpVFJcVv5oNYh2xEabdAG48wXJOLzhZqHyN-Kd67ybSNKQ/viewform" target="_blank" rel="noopener">Fill the joining form</a>
+      <p class="muted" style="margin-top:12px;font-size:.9rem">Opens a Google Form in a new tab</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="wrap">
+    <span>© 2026 ohmission.in · One health, One India</span>
+    <span><a href="#about">About</a> · <a href="#resources">Resources</a> · <a href="#community">Join</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
